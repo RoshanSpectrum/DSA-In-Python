@@ -22,7 +22,7 @@ Explanation: 17 is greater than all the elements to its right i.e., [4, 3, 5, 2]
     return res
 
 if __name__ == "__main__":
-    arr = [16, 17, 4, 3, 5, 2]
+    arr = [15, 21, 23, 3, 7, 1]
     res = leaders(arr)
     print(res)
     print(" ".join(map(str, res))) 
@@ -38,4 +38,17 @@ def leaders(arr):
     maxRight = arr[-1] # rigth most ele
     res.append(maxRight) # right most ele -> always a leader
 
-    for i in range(l - 2, -1, -1)
+    for i in range(l - 2, -1, -1):
+        if arr[i] >= maxRight:
+            maxRight = arr[i]
+            res.append(maxRight)
+# Restore left-to-right order
+    res.reverse()
+    
+    return res 
+
+if __name__ == "__main__":
+    arr = [15, 21, 23, 3, 7, 1]
+    res = leaders(arr)
+    print(res)
+    print(" ".join(map(str, res)))
