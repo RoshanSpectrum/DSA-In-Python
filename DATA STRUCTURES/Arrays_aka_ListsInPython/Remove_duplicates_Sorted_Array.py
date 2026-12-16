@@ -22,3 +22,34 @@ if __name__ == "__main__":
     arr = [5, 6, 6, 1, 2, 3, 3, 4, 5, 5]
     res = removeDuplicates(arr)
     print(res)
+
+''' Single Traversal - O(n) Time & O(1) Space -  check if the current ele is same as prev ele or not. 
+
+from typing import List
+
+
+def removeDuplicates(arr: List[int]) -> List[int]:
+    n = len(arr)
+    if n <= 1:
+        return arr
+
+    # Start from the second element
+    idx = 1  
+
+    result = []
+    result.append(arr[0])
+
+    for i in range(1, n):
+        if arr[i]!= arr[i - 1]:
+            result.append(arr[i])
+    return result
+
+
+if __name__ == "__main__":
+    arr = [1, 2, 2, 3, 4, 4, 4, 5, 5]
+    result = removeDuplicates(arr)
+    for i in range(len(result)):
+        print(result[i], end=' ')
+        
+'''
+
